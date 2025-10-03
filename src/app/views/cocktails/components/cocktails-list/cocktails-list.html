@@ -1,0 +1,20 @@
+<h2 class="mb-20">Liste des cocktails</h2>
+<input #search [(ngModel)]="filter" type="text" class="input mb-20 w-full" placeholder="Chercher un cocktail">
+<ul class="mb-20">
+  @let likedIds = likedCocktailIds();
+  @for (cocktail of filteredCocktails(); track $index) {
+    @let active= cocktail._id === selectedCocktailId();
+    <li
+      [class.active-item]="active"
+      [class.text-primary]="active"
+      (click)="selectedCocktailId.set(cocktail._id)"
+      class="px-12 py-6 radius">
+        <h3 class="flex">
+          <span class="flex-auto">{{cocktail.name}}</span>
+          @if (likedIds.includes(cocktail._id)) {
+            <span>&#10084;</span>
+          }</h3>
+    </li>
+  }
+</ul>
+<!--<button class="btn btn-primary">Ajouter un cocktail</button>-->

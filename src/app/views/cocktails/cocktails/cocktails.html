@@ -1,0 +1,17 @@
+<app-cocktails-list
+  [(selectedCocktailId)]="selectedCocktailId"
+  [likedCocktailIds]="likedCocktailIds()"
+  (likeCocktail)="likeCocktail($event)"
+  (unlikeCocktail)= "unlikeCocktail($event)"
+  [cocktails]="cocktails()"
+  class="xs-w-full w-half card" />
+@let sc = selectedCocktail() ;@if (sc) {
+  <app-cocktail-details
+    (likeCocktail)="likeCocktail($event)"
+    (unlikeCocktail)= "unlikeCocktail($event)"
+    [cocktail]="sc"
+    [isLiked]="selectedCocktailLiked()"
+    class="xs-w-full w-half card"
+  />
+}
+
